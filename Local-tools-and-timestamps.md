@@ -13,7 +13,7 @@ npm run build
 npm run preview
 ```
 
-Open **http://127.0.0.1:8080/**. This is a static preview: rebuild after editing source notes or website files, then refresh the browser.
+With `VAULT_ROOT` unset, this builds the pinned **sample-vault** collection in `.vault-data`. To preview your actual collection, prefix the build with `VAULT_ROOT=/absolute/path/to/english-vault`. Open **http://127.0.0.1:8080/**. This is a static preview: rebuild after editing source notes or website files, then refresh the browser.
 
 For an existing clone without initialized data, run `git submodule update --init --recursive` from the repository root. A build can also initialize an absent or empty default submodule. It does not fetch or replace an existing data checkout, so local edits remain in place.
 
@@ -38,7 +38,7 @@ npm run lint:timestamps
 npm run fix:timestamps
 ```
 
-The first command is read-only. The second adds missing fields to `.vault-data/vault/notes/` and `site/content/`, preserving note bodies and filesystem modification times. Neither command stages, commits, or pushes changes. Review additions before committing them in the appropriate checkout.
+The first command is read-only. With `VAULT_ROOT` unset, the second adds missing fields to the sample notes in `.vault-data/vault/notes/` and to `site/content/`. With `VAULT_ROOT` set, it targets that separate data checkout and `site/content/`, preserving note bodies and filesystem modification times. Neither command stages, commits, or pushes changes. Review additions before committing them in the appropriate checkout.
 
 A staged new file is already tracked but has no commit history, so the formatter reports an error rather than inventing dates. Format new notes before staging, or commit them first and let the formatter or Actions recover dates from that commit. Missing dates in a shallow tracked checkout also cause an error; fetch full history first. Invalid existing dates are reported, not replaced.
 
@@ -55,6 +55,6 @@ For a repository-subpath preview, set `SITE_BASE_URL=example.invalid/your-reposi
 
 ## Tests for website changes
 
-`npm run test:publication` checks publication rules. `npm run check:types` checks TypeScript. After a successful build, `npm run test:output` audits the generated site. `npm test` runs the full suite, including builds and browser checks at root and repository-subpath URLs.
+`npm run test:publication` checks publication rules. `npm run check:types` checks TypeScript. After a successful build, `npm run test:output` audits the generated site. `npm test` runs the full suite, including builds and browser checks at root and repository-subpath URLs. It selects starter-specific checks for the sample checkout and the full real-collection browser matrix when `VAULT_ROOT` selects the live checkout. CI runs both profiles and requires both before deployment.
 
 Browser tests use installed Chrome on macOS or Playwright Chromium; install Chromium with `npx playwright install chromium` when needed. The full suite uses local ports 4173 and 4174 and can take several minutes. Content-only contributors can rely on Actions instead.

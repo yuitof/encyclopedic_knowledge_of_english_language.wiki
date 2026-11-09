@@ -18,14 +18,15 @@ The website is served as generated files; visitors do not need Obsidian or a dat
 | Location | Responsibility |
 | --- | --- |
 | `main` | Website implementation, configuration, build scripts, tests, and the shared Pages workflow |
-| `vault` | `vault/notes/`, `vault/assets/`, shared Obsidian configuration, and the small publication caller workflow |
-| `.vault-data` on `main` | Submodule checkout of the data repository's `vault` branch |
+| `vault` | The actual collection, attachments, shared editor setup, and publication caller |
+| `sample-vault` | Independently created starter history with three notes, an image, templates, and shared editor setup |
+| `.vault-data` on `main` | Submodule pinned to a reviewed `sample-vault` commit |
 
-Both branches currently live in the same GitHub repository. They are separate lines of work: contributors do not merge the vault branch into main.
+All three branches live in the same GitHub repository. They are separate lines of work: contributors do not merge the vault branch into main.
 
-The submodule records a **specific commit**, so a recursive clone reproduces a known collection revision. Its `branch = vault` setting supports explicit remote updates; it does not make ordinary clones follow the branch continuously. After reviewing changes, maintainers can update the recorded pin using `git submodule update --remote .vault-data` and commit `.vault-data` on main. Finish or save local data edits first.
+The submodule records a **specific commit**, so a recursive clone reproduces a known collection revision. Its `branch = sample-vault` setting supports explicit sample updates; it does not make ordinary clones follow the branch continuously. After reviewing changes, maintainers can update the recorded pin using `git submodule update --remote .vault-data` and commit `.vault-data` on main. Finish or save local data edits first.
 
-Local builds use the data checkout as it stands. CI independently checks out the latest `vault` branch into `website/.vault-data`, so a content push deploys without changing the main branch's pin.
+Local builds default to the sample checkout as it stands. Set `VAULT_ROOT` to a separate live checkout to build or format actual notes. Advances in that checkout never touch the sample pin. CI tests the pinned sample in a read-only job and independently checks out the latest `vault` branch into `website/.vault-data` for the production build, timestamp repair and full live tests. Deployment requires both jobs to pass.
 
 ## From note to website
 

@@ -11,15 +11,7 @@ cd english-vault
 
 Open **`english-vault/vault/`** as the vault in Obsidian, rather than the checkout's top-level folder.
 
-If you already cloned the full website, work inside `.vault-data` instead. Recursive cloning starts the submodule at a recorded commit, usually with a detached HEAD. Before editing:
-
-```sh
-cd .vault-data
-git switch vault
-git pull --ff-only origin vault
-```
-
-If `vault` does not exist locally, use `git switch -c vault --track origin/vault`. Finish or save existing local work before changing revisions.
+If you already cloned the full website, its `.vault-data` is now a **sample collection**, not your live workspace. Use a separate `english-vault` checkout as above. Website builds and timestamp formatting can read it through `VAULT_ROOT`; content commits in that checkout do not change the website's sample pointer. See [Sample and live vaults](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Sample-and-live-vaults).
 
 ## 2. Write a note
 

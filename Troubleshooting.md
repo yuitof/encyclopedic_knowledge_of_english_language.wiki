@@ -14,14 +14,7 @@ For an older Git-worktree setup, move it aside with `git worktree move .vault-da
 
 ## Git says detached HEAD
 
-This is normal after submodule initialization, but switch to a branch before committing content:
-
-```sh
-cd .vault-data
-git switch vault
-```
-
-If necessary, create its tracking branch with `git switch -c vault --track origin/vault`. Save or commit existing work before switching if Git reports a conflict.
+This is normal in `.vault-data`: it reproduces the sample commit recorded on main. For daily live-note work, use a separate checkout with `git clone --branch vault --single-branch <repository-url> ../english-vault`, then open its `vault/` folder in Obsidian. Select it for local website tools using `VAULT_ROOT`. Do not switch the starter submodule to vault as part of ordinary content work.
 
 ## A push is rejected after timestamp repair
 
@@ -62,7 +55,7 @@ Repository-default write permissions do not bypass branch protection. A permissi
 
 ## The preview or deployed site looks outdated
 
-Local preview serves the last build: rebuild and refresh. An existing local submodule is not automatically pulled by the builder; update the `vault` branch deliberately after saving local work.
+Local preview serves the last build: rebuild and refresh. The default local build intentionally shows sample content. Set `VAULT_ROOT` to your live checkout to preview actual notes, and pull that separate vault branch deliberately after saving local work. The builder never updates either checkout automatically.
 
 On GitHub, inspect the latest run and its deployment URL. Runs are serialized, so a newer run may be queued. CI uses the latest remote vault branch, independently of the recorded submodule pin.
 

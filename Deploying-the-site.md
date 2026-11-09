@@ -32,7 +32,7 @@ Use this section only when publishing under a different GitHub account or reposi
 
 ### 1. Include both branches
 
-Fork or copy the repository with **both `main` and `vault`**. If GitHub offers "Copy the main branch only", leave it unchecked. Confirm that both branches exist in your repository before proceeding.
+Fork or copy the repository with **`main`, `sample-vault`, and `vault`**. If GitHub offers "Copy the main branch only", leave it unchecked. Confirm that both branches exist in your repository before proceeding.
 
 ### 2. Point the data submodule at your repository
 
@@ -42,7 +42,9 @@ On your copy's `main` branch, change the `.gitmodules` URL to your own repositor
 git submodule set-url .vault-data https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
 ```
 
-Keep the submodule's branch set to `vault`. Commit and push the `.gitmodules` change. Otherwise, recursive clones continue downloading the original project's data.
+Keep the submodule's branch set to `sample-vault`. Commit and push the `.gitmodules` change. Otherwise, recursive clones continue downloading the original project's data.
+
+To start with example notes rather than the original collection, use a new repository containing `main` and `sample-vault`, then create its `vault` branch from `sample-vault` and add the caller workflow. The [sample/live setup guide](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Sample-and-live-vaults#start-a-new-repository-with-sample-content) gives the commands. Do not replace an existing live branch without deliberately preserving its work.
 
 ### 3. Update the vault workflow reference
 
@@ -59,7 +61,7 @@ Commit the changes to their respective branches. The existing line points to `yu
 
 ### 4. Enable Pages and run
 
-Apply the settings in the first section to your repository. Forks may require you to enable Actions explicitly. Push an intended change or run the shared workflow using **Actions > Build and deploy English Encyclopedia > Run workflow** on `main`.
+The default clone previews sample content; production deliberately reads your repository's `vault` branch. Both the sample verification job and the live build must pass. Apply the settings in the first section to your repository. Forks may require you to enable Actions explicitly. Push an intended change or run the shared workflow using **Actions > Build and deploy English Encyclopedia > Run workflow** on `main`.
 
 The production base URL is obtained automatically from GitHub Pages, including a repository subpath. Update the title, branding, and project pages when making the site your own; the [project overview](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Project-overview) points to the relevant files.
 
