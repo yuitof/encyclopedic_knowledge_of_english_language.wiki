@@ -1,0 +1,3 @@
+[Wiki home](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Home) | [Contribute content](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Contributing-content) | [Deploy the site](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Deploying-the-site) | [Project overview](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Project-overview)
+
+Project documentation. See the [content license](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/blob/main/CONTENT-LICENSE.md) and individual software licenses. When behavior changes, update this wiki alongside the branch-specific READMEs.

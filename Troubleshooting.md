@@ -1,0 +1,71 @@
+Start with the failed step in the repository's **Actions** tab. A validation or test failure prevents a new deployment; the previous site remains available.
+
+## The vault directory is empty
+
+From the website checkout's root:
+
+```sh
+git submodule update --init --recursive
+```
+
+Local builds can initialize an absent or empty default submodule too. If `.vault-data` contains files but is incomplete, repair or move that checkout deliberately; the build will not replace it.
+
+For an older Git-worktree setup, move it aside with `git worktree move .vault-data ../vault-data-worktree`, then initialize the submodule. Keep the old checkout until intended local changes have been transferred.
+
+## Git says detached HEAD
+
+This is normal after submodule initialization, but switch to a branch before committing content:
+
+```sh
+cd .vault-data
+git switch vault
+```
+
+If necessary, create its tracking branch with `git switch -c vault --track origin/vault`. Save or commit existing work before switching if Git reports a conflict.
+
+## A push is rejected after timestamp repair
+
+Actions may have added a repair commit to `vault`. Start by fetching the new history:
+
+```sh
+git fetch origin vault
+git status
+```
+
+If you have no separate local commits, `git pull --ff-only origin vault` can advance your branch. If both sides have commits, finish or save uncommitted edits, then deliberately rebase your local commits onto `origin/vault` or merge it. Resolve conflicts and push normally. Do not force-push over the bot's or another contributor's work.
+
+## A note fails validation
+
+Common causes include unsupported frontmatter properties, invalid date strings, raw HTML, ambiguous note links, and unsupported attachments. `publish: false`, `draft: true`, frontmatter `aliases`, and `unlisted: true` are not ways to hide collection notes; they are rejected. Move private drafts outside the shared publication collection instead.
+
+Use `[[Note|display text]]` for a displayed alias. Add the real image file for a broken embed. Missing Markdown targets can become temporary blank pages, but ambiguous links still require correction. The [content guide](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Contributing-content) lists the supported formats.
+
+## Modified dates do not change after editing
+
+The formatter and Actions only repair missing fields. They preserve an existing `modified` value.
+
+To maintain dates while writing, enable **Update modified date** under Obsidian's Community plugins. Each installation must decide whether to exit Restricted mode. The shared typing-only setting waits 10 seconds after typing stops, and the plugin also limits updates to approximately once per 30 seconds. External edits and some mouse-only property changes are not typing events.
+
+## Local formatting refuses to use filesystem dates
+
+A tracked file without usable history is an error, not a reason to use checkout time. A staged new file has no commit dates yet: format it before staging, or commit it and run the formatter afterward. For a shallow clone, fetch full history with `git fetch --unshallow` in the data checkout. Existing invalid fields require a deliberate correction.
+
+## No workflow starts after a vault push
+
+Confirm that `.github/workflows/publish.yml` exists **on `vault`**, Actions is enabled, and the push reached that branch. In a fork, its reusable-workflow reference must point to your repository. A pull request alone does not deploy. See [Deploy the site](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Deploying-the-site).
+
+## Actions cannot push repairs or deploy
+
+Check the caller's and build job's `contents: write`, plus rules protecting `vault`. Deployment also needs `pages: write`, `id-token: write`, **Pages > GitHub Actions**, and a `github-pages` environment allowing both branches. Required reviewers can pause a run for approval.
+
+Repository-default write permissions do not bypass branch protection. A permission failure or repeated concurrent edits stops repair and deployment rather than overwriting changes.
+
+## The preview or deployed site looks outdated
+
+Local preview serves the last build: rebuild and refresh. An existing local submodule is not automatically pulled by the builder; update the `vault` branch deliberately after saving local work.
+
+On GitHub, inspect the latest run and its deployment URL. Runs are serialized, so a newer run may be queued. CI uses the latest remote vault branch, independently of the recorded submodule pin.
+
+## A fork downloads the original collection
+
+Update `.gitmodules` to your repository's URL and synchronize the submodule configuration. Also update both copies of the vault workflow reference. The [fork deployment steps](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Deploying-the-site#deploy-your-own-copy) identify the exact files.
