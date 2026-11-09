@@ -1,11 +1,11 @@
 The default local checkout is a starter collection. Your actual notes live in a separate checkout, while GitHub Pages continues deploying the `vault` branch.
 
-| Operation | Content used |
-| --- | --- |
-| Recursive clone | Recorded sample-vault commit in `.vault-data` |
-| Build or format with no `VAULT_ROOT` | Current `.vault-data` files |
-| Build or format with `VAULT_ROOT` | Files in that separate checkout |
-| GitHub Pages | Latest remote vault branch |
+| Operation                            | Content used                                                                           |
+| ------------------------------------ | -------------------------------------------------------------------------------------- |
+| Recursive clone                      | Recorded sample-vault commit in `.vault-data`                                          |
+| Build or format with no `VAULT_ROOT` | Current `.vault-data` files                                                            |
+| Build or format with `VAULT_ROOT`    | Files in that separate checkout                                                        |
+| GitHub Pages                         | Configured production branch (default vault), or pinned sample if the branch is absent |
 
 ## Daily work
 
@@ -26,7 +26,7 @@ VAULT_ROOT=/absolute/path/to/english-vault npm run fix:timestamps
 VAULT_ROOT=/absolute/path/to/english-vault npm test
 ```
 
-The directory must contain `vault/notes/`. Without the variable, these tools use `.vault-data`; builds print the selected source. The formatter also handles the website's own `site/content/` pages and only fills missing dates. The default starter suite checks the examples; the live suite checks the actual collection. CI runs both and requires both before deployment.
+The directory must contain `vault/notes/`. Without the variable, these tools use `.vault-data`; builds print the selected source. The formatter also handles the website's own `site/content/` pages and only fills missing dates. The default starter suite checks the examples; other collections use browser checks that discover their articles. Add `SITE_TEST_PROFILE=reference` for this original collection’s full browser matrix. CI verifies the sample and selected production content before deployment.
 
 ## Existing checkout migration
 
@@ -57,7 +57,7 @@ git show main:site/workflows/vault-publish.yml > .github/workflows/publish.yml
 
 Before committing the caller, edit its `uses:` reference to `YOUR-ACCOUNT/YOUR-REPOSITORY/.github/workflows/pages.yml@main`. Commit and push this new `vault` branch, then switch back to main. Update the source copy `site/workflows/vault-publish.yml` on main to match, commit and push it. Initialize the sample submodule with `git submodule update --init --recursive`.
 
-Use the [deployment guide](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Deploying-the-site) to configure Pages, Actions permissions and the environment. An early workflow may fail before all branches/settings exist; run it again after setup is complete. New sites with a small custom collection may also need to adapt the live browser tests, which currently assert articles from the original English collection. The starter sample profile is tested separately.
+Use the [deployment guide](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Deploying-the-site) to configure Pages, Actions permissions and the environment. You can stop before creating vault and deploy the pinned sample once Pages is configured. Other collections use collection-independent browser checks, so they do not need the original English articles.
 
 The repository still contains older collection history on main; this procedure is not a privacy scrub. Use a separate fresh-history template repository if excluding all historical content is required.
 
@@ -65,4 +65,4 @@ The repository still contains older collection history on main; this procedure i
 
 Update examples on `sample-vault`, then deliberately update and commit the `.vault-data` pin on main. `git submodule update --remote .vault-data` follows sample-vault, not live vault. The sample has three Markdown notes, a referenced image, a missing-note example, and a template outside the published notes folder. Shared timestamp plugin files and settings are retained.
 
-The sample branch has no deployment caller. Production timestamp repair and deployment always target vault, regardless of the sample pin.
+The sample branch has no deployment caller. Production selection follows the configured repository/branch, independently of the local sample pin. When that branch is absent, deployment uses the pinned sample without repairing or pushing it. See [Content sources](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Content-sources).

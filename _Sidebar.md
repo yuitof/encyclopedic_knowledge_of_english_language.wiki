@@ -4,6 +4,7 @@
 - [Contribute content](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Contributing-content)
 - [Deploy the site](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Deploying-the-site)
 
+- [Content sources](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Content-sources)
 - [Sample and live vaults](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Sample-and-live-vaults)
 
 **When you need more**

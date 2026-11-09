@@ -62,3 +62,9 @@ On GitHub, inspect the latest run and its deployment URL. Runs are serialized, s
 ## A fork downloads the original collection
 
 Update `.gitmodules` to your repository's URL and synchronize the submodule configuration. Also update both copies of the vault workflow reference. The [fork deployment steps](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Deploying-the-site#deploy-your-own-copy) identify the exact files.
+
+## External content does not deploy
+
+Check the content repository's workflow first: it must finish repair and successfully notify the website. Confirm its `WEBSITE_REPOSITORY`, branch setting and `WEBSITE_DISPATCH_TOKEN` with Actions write access to the website. The website's `CONTENT_REPOSITORY` and `CONTENT_BRANCH` must point back to the intended content. Private repositories need the read credentials described in [Content sources](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Content-sources).
+
+A missing production branch selects the pinned sample only after repository access succeeds. A repository 404, credential failure, rate limit or network error stops the build; it does not mean sample fallback is safe. If custom notes unexpectedly fail original-article tests, remove `CONTENT_TEST_PROFILE=reference` from that site's Actions variables so it uses generic collection checks.

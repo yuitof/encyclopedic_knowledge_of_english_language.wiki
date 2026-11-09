@@ -4,7 +4,7 @@ This site deploys through **GitHub Actions and GitHub Pages**. You do not need t
 
 Repository administrators should check the following once:
 
-1. Keep **`main`** as the default branch, with a **`vault`** branch containing the collection.
+1. Keep **`main`** as the default branch, with production content on **`vault`** by default. Without that branch, the pinned sample is used.
 2. Under **Settings > Actions > General**, enable Actions and permit the actions used by the workflow.
 3. Under **Settings > Pages**, select **GitHub Actions** as the publishing source.
 4. Under **Settings > Environments > github-pages**, allow deployments from **both `main` and `vault`**. Required reviewers, if configured, will pause deployment for approval.
@@ -12,11 +12,11 @@ Repository administrators should check the following once:
 
 The workflow already requests the needed permissions:
 
-| Permission | Purpose |
-| --- | --- |
+| Permission        | Purpose                                   |
+| ----------------- | ----------------------------------------- |
 | `contents: write` | Commit missing timestamps back to `vault` |
-| `pages: write` | Create the Pages deployment |
-| `id-token: write` | Verify the deployment's identity |
+| `pages: write`    | Create the Pages deployment               |
+| `id-token: write` | Verify the deployment's identity          |
 
 These are declared in workflow YAML. A read-only repository default is compatible with the explicit job permissions; a broad write default is not required. Organization policies and branch rules can still restrict access. [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) explains the deployment permissions.
 
@@ -30,9 +30,9 @@ No manual copying of `site/public/` or merging `vault` into `main` is needed.
 
 Use this section only when publishing under a different GitHub account or repository.
 
-### 1. Include both branches
+### 1. Include the starter branch
 
-Fork or copy the repository with **`main`, `sample-vault`, and `vault`**. If GitHub offers "Copy the main branch only", leave it unchecked. Confirm that both branches exist in your repository before proceeding.
+Fork or copy **`main` and `sample-vault`**. Include `vault` too if you want the original collection. A repository without the production branch deploys its pinned sample; creating production content can come later. See [Content sources](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Content-sources) for other branch names and separate repositories.
 
 ### 2. Point the data submodule at your repository
 
@@ -61,7 +61,7 @@ Commit the changes to their respective branches. The existing line points to `yu
 
 ### 4. Enable Pages and run
 
-The default clone previews sample content; production deliberately reads your repository's `vault` branch. Both the sample verification job and the live build must pass. Apply the settings in the first section to your repository. Forks may require you to enable Actions explicitly. Push an intended change or run the shared workflow using **Actions > Build and deploy English Encyclopedia > Run workflow** on `main`.
+The default clone previews sample content. Production reads the configured branch (default `vault`) or falls back to the pinned sample when that branch is absent. Both the sample verification job and selected-content build must pass. Apply the settings in the first section to your repository. Forks may require you to enable Actions explicitly. Push an intended change or run the shared workflow using **Actions > Build and deploy English Encyclopedia > Run workflow** on `main`.
 
 The production base URL is obtained automatically from GitHub Pages, including a repository subpath. Update the title, branding, and project pages when making the site your own; the [project overview](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Project-overview) points to the relevant files.
 
@@ -70,3 +70,7 @@ The production base URL is obtained automatically from GitHub Pages, including a
 Content changes go to `vault`; website changes go to `main`. Both trigger publication. GitHub Actions uses the latest `vault` branch even when the local submodule pin is older. Automatic timestamp-repair pushes use `GITHUB_TOKEN` and do not start a second push-triggered run; the current run continues with the repaired data.
 
 See [Troubleshooting](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Troubleshooting) for failed permissions, blocked environments, and missing deployments. Use [Local tools and timestamps](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Local-tools-and-timestamps) if you want a preview before pushing.
+
+## Other content sources
+
+Use [Content sources](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/wiki/Content-sources) to choose another production branch, connect a separate repository, or validate a source without deploying. No source variables are needed to keep this project’s current vault branch.

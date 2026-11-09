@@ -19,11 +19,11 @@ For an existing clone without initialized data, run `git submodule update --init
 
 ## How timestamps are maintained
 
-| Tool | What it does |
-| --- | --- |
+| Tool                                           | What it does                                                            |
+| ---------------------------------------------- | ----------------------------------------------------------------------- |
 | Obsidian's bundled Update modified date plugin | Maintains `modified` while typing and optionally adds missing `created` |
-| Local timestamp formatter | Fills missing fields; does not refresh existing dates |
-| GitHub Actions repair | Fills missing fields from full Git history and pushes a repair commit |
+| Local timestamp formatter                      | Fills missing fields; does not refresh existing dates                   |
+| GitHub Actions repair                          | Fills missing fields from full Git history and pushes a repair commit   |
 
 The local formatter and Actions preserve existing valid values. For missing fields, `created` uses the first relevant note commit and `modified` the latest. Git follows renames where it can and excludes the known timestamp-repair commits. These dates describe recorded history: they cannot recover writing dates from before a note's first Git import.
 
@@ -55,6 +55,6 @@ For a repository-subpath preview, set `SITE_BASE_URL=example.invalid/your-reposi
 
 ## Tests for website changes
 
-`npm run test:publication` checks publication rules. `npm run check:types` checks TypeScript. After a successful build, `npm run test:output` audits the generated site. `npm test` runs the full suite, including builds and browser checks at root and repository-subpath URLs. It selects starter-specific checks for the sample checkout and the full real-collection browser matrix when `VAULT_ROOT` selects the live checkout. CI runs both profiles and requires both before deployment.
+`npm run test:publication` checks publication rules. `npm run check:types` checks TypeScript. After a successful build, `npm run test:output` audits the generated site. `npm test` runs the full suite, including builds and browser checks at root and repository-subpath URLs. It selects starter-specific checks for the sample checkout and collection-independent checks for other data. To run this original collection’s full browser matrix, use `VAULT_ROOT=/absolute/path/to/english-vault SITE_TEST_PROFILE=reference npm test`. This project’s CI retains that matrix and also verifies the pinned sample; both jobs must pass before deployment.
 
 Browser tests use installed Chrome on macOS or Playwright Chromium; install Chromium with `npx playwright install chromium` when needed. The full suite uses local ports 4173 and 4174 and can take several minutes. Content-only contributors can rely on Actions instead.
